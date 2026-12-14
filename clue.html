@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#03060d" />
+  <meta name="description"
+    content="THE LAST KEY — The investigation begins. A clue is hidden somewhere in this environment." />
+  <title>THE FIRST CLUE — THE LAST KEY</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%237cd2ff' stroke-width='3'/%3E%3Cpath d='M16 16 L29 29 M24 24 L29 19' stroke='%237cd2ff' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="page-clue" data-state="entering" data-hotspot-discovered="false">
+
+  <div class="world" aria-hidden="true">
+    <div class="world__grid"></div>
+    <div class="world__scanlines"></div>
+    <div class="world__vignette"></div>
+    <div class="world__beam world__beam--clue"></div>
+    <canvas id="particles" class="particles"></canvas>
+  </div>
+
+  <!-- Coordinates / telemetry chrome -->
+  <div class="hud mono" aria-hidden="true">
+    <span class="hud__corner hud__corner--tl">SECTOR 00.00</span>
+    <span class="hud__corner hud__corner--tr">LINK&nbsp;SECURE</span>
+    <span class="hud__corner hud__corner--bl" id="hudCursor">X 0000&nbsp;&nbsp;Y 0000</span>
+    <span class="hud__corner hud__corner--br">CLUE&nbsp;01</span>
+  </div>
+
+  <main class="cluewrap" id="cluewrap">
+
+    <a class="back mono" href="index.html" aria-label="Return to the key">
+      <span aria-hidden="true">&#8592;</span> THE KEY
+    </a>
+
+    <section class="panel" aria-labelledby="clueTitle">
+      <p class="panel__eyebrow mono">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        FILE 01 &nbsp;/&nbsp; RESTRICTED ACCESS GRANTED
+      </p>
+
+      <h1 class="panel__title" id="clueTitle">THE INVESTIGATION BEGINS</h1>
+
+      <p class="panel__lead">One key has been found. But this is only the beginning.</p>
+      <p class="panel__body">Your next objective is hidden somewhere within this environment.</p>
+      <p class="panel__body panel__body--quiet">Look carefully. Not everything is meant to be seen.</p>
+
+      <div class="panel__rule" aria-hidden="true"></div>
+
+      <p class="panel__prompt mono">
+        <span class="panel__prompt-line" aria-hidden="true"></span>
+        SEARCH FOR THE NEXT CLUE
+        <span class="panel__prompt-line" aria-hidden="true"></span>
+      </p>
+
+      <p class="panel__meta mono" id="searchHint" aria-live="polite">
+        <span class="hint-desktop">The environment responds to proximity.</span>
+        <span class="hint-touch">Touch where the light feels weakest.</span>
+      </p>
+    </section>
+  </main>
+
+  <!-- ==========================================================
+       HIDDEN HOTSPOT
+       Invisible by default. No text, border, tooltip or icon.
+       Reveals only a faint blue glow on hover (or on proximity
+       for touch users). Click/Tap to open the clue.
+       ========================================================== -->
+  <button class="hotspot" id="hotspot" type="button" tabindex="0"
+    aria-label="Unmarked point in the environment. Activate to reveal a clue."
+    aria-describedby="hotspotHelp">
+    <span class="hotspot__glow" aria-hidden="true"></span>
+    <span class="hotspot__ring" aria-hidden="true"></span>
+    <span class="hotspot__core" aria-hidden="true"></span>
+  </button>
+  <span class="sr-only" id="hotspotHelp">An unmarked point in the environment. Activate it to reveal a clue.</span>
+
+  <!-- ==========================================================
+       CLUE / CLASSIFIED REVEAL
+       ========================================================== -->
+  <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="revealTitle" aria-hidden="true">
+    <div class="reveal__veil" aria-hidden="true"></div>
+
+    <article class="classified" id="classified">
+      <div class="classified__corner classified__corner--tl" aria-hidden="true"></div>
+      <div class="classified__corner classified__corner--tr" aria-hidden="true"></div>
+      <div class="classified__corner classified__corner--bl" aria-hidden="true"></div>
+      <div class="classified__corner classified__corner--br" aria-hidden="true"></div>
+
+      <header class="classified__head">
+        <span class="classified__stamp mono">CLASSIFIED</span>
+        <span class="classified__ref mono" id="revealRef">REF&nbsp;TLK-01</span>
+      </header>
+
+      <h1 class="classified__title" id="revealTitle">
+        <span class="classified__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span id="revealTitleText">LOCATION IDENTIFIED</span>
+      </h1>
+
+      <p class="classified__riddle mono" id="riddle"
+        aria-label="Your next destination awaits where knowledge meets curiosity."></p>
+
+      <div class="classified__location">
+        <p class="classified__label mono">LOCATION</p>
+        <p class="classified__place" id="clueLocation"></p>
+        <p class="classified__detail" id="clueDetail"></p>
+      </div>
+
+      <p class="classified__final" id="clueFinal">Your journey continues. Find the next key.</p>
+
+      <footer class="classified__foot">
+        <span class="mono" id="revealStatus">TRANSMISSION&nbsp;COMPLETE</span>
+        <button class="classified__close mono" id="revealClose" type="button">CLOSE&nbsp;FILE</button>
+      </footer>
+    </article>
+  </div>
+
+  <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+
+  <script src="js/clue.js" defer></script>
+</body>
+
+</html>

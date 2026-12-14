@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#03060d" />
+  <meta name="description" content="THE LAST KEY — Every mystery has a beginning. Every beginning has a key." />
+  <title>THE LAST KEY</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='11' r='7' fill='none' stroke='%237cd2ff' stroke-width='3'/%3E%3Cpath d='M16 16 L29 29 M24 24 L29 19' stroke='%237cd2ff' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-landing" data-state="loading">
+
+  <!-- Cinematic atmosphere layers -->
+  <div class="world" aria-hidden="true">
+    <div class="world__vignette"></div>
+    <div class="world__beam"></div>
+    <div class="world__beam world__beam--right"></div>
+    <div class="world__horizon"></div>
+    <canvas id="particles" class="particles"></canvas>
+  </div>
+
+  <div class="gate" id="gate" aria-hidden="true">
+    <div class="gate__ring"></div>
+    <div class="gate__ring gate__ring--outer"></div>
+    <div class="gate__core"></div>
+  </div>
+
+  <main class="landing" id="landing">
+
+    <header class="topline">
+      <span class="mono">CASE FILE&nbsp;—&nbsp;01</span>
+      <span class="mono topline__dot" aria-hidden="true"></span>
+      <span class="mono">ACCESS&nbsp;PENDING</span>
+    </header>
+
+    <!-- 3D KEY STAGE -->
+    <section class="stage" aria-labelledby="title">
+      <button
+        class="key-button"
+        id="keyButton"
+        type="button"
+        aria-label="Activate the last key to begin the investigation"
+      >
+        <span class="key-orbit" aria-hidden="true">
+          <span class="key-orbit__ring"></span>
+          <span class="key-orbit__ring key-orbit__ring--2"></span>
+          <span class="key-orbit__tick key-orbit__tick--a"></span>
+          <span class="key-orbit__tick key-orbit__tick--b"></span>
+          <span class="key-orbit__tick key-orbit__tick--c"></span>
+        </span>
+
+        <span class="key-fallback" aria-hidden="true">
+          <svg viewBox="0 0 64 96" focusable="false">
+            <circle cx="32" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="M32 38V92M32 76h14M32 64h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <span class="key-scene" aria-hidden="true">
+          <span class="key-glow"></span>
+          <span class="key-shadow"></span>
+
+          <span class="key-rig" id="keyRig">
+            <span class="key-tilt">
+              <span class="key-spin" id="keySpin">
+              <span class="key">
+                <span class="key__ring">
+                  <span class="key__ring-metal"></span>
+                  <span class="key__ring-shadow"></span>
+                  <span class="key__ring-glow"></span>
+                  <span class="key__ring-hole"></span>
+                  <span class="key__engraving key__engraving--a"></span>
+                  <span class="key__engraving key__engraving--b"></span>
+                </span>
+
+                <span class="key__shaft">
+                  <span class="key__shaft-metal"></span>
+                  <span class="key__shaft-sheen"></span>
+                </span>
+
+                <span class="key__collar"></span>
+
+                <span class="key__bit">
+                  <span class="key__tooth key__tooth--1"></span>
+                  <span class="key__tooth key__tooth--2"></span>
+                  <span class="key__tooth key__tooth--3"></span>
+                </span>
+
+                <span class="key__shimmer"></span>
+              </span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <h1 class="title" id="title" data-text="THE LAST KEY">
+        <span class="title__inner">THE LAST KEY</span>
+      </h1>
+
+      <p class="tagline">
+        Every mystery has a beginning.<br />
+        Every beginning has a key.
+      </p>
+
+      <p class="cta" id="cta">
+        <span class="cta__bracket" aria-hidden="true">[</span>
+        CLICK TO BEGIN
+        <span class="cta__bracket" aria-hidden="true">]</span>
+      </p>
+
+      <p class="hint mono">Turn the key to unlock the file</p>
+    </section>
+
+    <footer class="footline">
+      <span class="mono">ENIGMA&nbsp;INITIATIVE</span>
+      <span class="mono">CLUE&nbsp;01&nbsp;/&nbsp;03</span>
+    </footer>
+  </main>
+
+  <!-- Transition overlay -->
+  <div class="transition" id="transition" aria-hidden="true">
+    <div class="transition__flash"></div>
+    <div class="transition__iris"></div>
+    <div class="transition__label mono">UNLOCKING&nbsp;SEQUENCE</div>
+  </div>
+
+  <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
